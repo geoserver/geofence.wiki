@@ -4,4 +4,5 @@
 * [[GeoFence installation]]
 * [[GeoFence configuration]]
 * [[First steps]]
+* [[GeoFence REST API]]
 * [[Documentation Index]]
