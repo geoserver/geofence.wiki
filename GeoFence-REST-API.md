@@ -1,12 +1,9 @@
-# GeoFence REST API
 
 This document describes an HTTP REST API for CRUD operations in GeoFence DB.
 
 Some insights on the internal model and rule evaluation procedures are also provided.
 
-# Glossary
-
-Description of some basic concepts in GeoFence.
+Here below we start with the description of some basic concepts in GeoFence.
 
 ### GSUser
 
