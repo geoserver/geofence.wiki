@@ -1,7 +1,5 @@
 # GeoFence REST API
 
-# Abstract
-
 This document describes an HTTP REST API for CRUD operations in GeoFence DB.
 
 Some insights on the internal model and rule evaluation procedures are also provided.
@@ -1415,5 +1413,6 @@ This operation will delete any existing UserGroup, GSUser, Instance, and Rule. I
     * 200: ok
 
     * 500: generic internal error
+
 
 
