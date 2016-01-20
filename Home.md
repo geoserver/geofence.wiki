@@ -8,6 +8,14 @@ described in [GSIP 57](http://geoserver.org/display/GEOS/GSIP+57+-+Improving+Geo
 
 Once integrated with **GeoFence**, GeoServer will send authorization queries to GeoFence using a configurable internal protocol (by default it uses Spring remoting over HTTP).
 
+### Running modes
+
+**GeoFence** can be run either as a standalone web application, or, since GeoServer 2.8 and GeoFence 3.0, embedded in GeoServer.  
+
+As a *standalone* webapp, a single **GeoFence** instance may handle the authorization and authentication for one or more GeoServer instances. Such GeoServer instances may be configured as a cluster or not, making no difference to GeoFence. 
+
+The *embedded* architecture will only provide authorization services to the local GeoServer, and will use the users and roles information provided by the local GeoServer.
+
 License
 ==================================================
 **GeoFence** core modules and GUI are free and Open Source software, released under the [GPL v2](http://www.gnu.org/licenses/gpl.html) license.
