@@ -6,3 +6,4 @@
 * [[First steps]]
 * [[GeoFence REST API]]
 * [[Documentation Index]]
+* [[Devs: running integration tests]]
