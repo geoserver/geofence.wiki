@@ -20,8 +20,8 @@ In this section the user can configure:
 This section allows users to control following options:
 * **Allow remote and inline layers in SLD** option to allow usage of remote and inline layers in SLDs (defaults to false)
 * **Allow SLD and SLD_BODY parameters in requests** option to allow usage of the SLD or SLD_BODY requests parameters (defaults to false)
-* **Authenticated users can write**
-* **Use GeoServer roles to get authorizations** option to allow write access to authenticated users; by default only admins have write permissions, all other users can only read
+* **Authenticated users can write** option to allow write access to authenticated users; by default only admins have write permissions, all other users can only read
+* **Use GeoServer roles to get authorizations** 
 
 ### Cache
 In this section a use can interact with the in-memory cache for rules coming from GeoFence. More information can be found in the sections below.
