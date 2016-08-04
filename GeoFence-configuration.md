@@ -13,7 +13,7 @@ Since the custom configuration will *override* the default values, the configura
 
 There are a couple of ways to setup the GeoFence override file:
 
-- If you are using the *embedded version*, use may use the fixed file inside the GeoServer data dir. It's located at `data/geofence/geofence-datasource-ovr.properties`.
+- If you are using the *embedded version*, you may use the fixed file inside the GeoServer data dir. It's located at `data/geofence/geofence-datasource-ovr.properties`.
 - You may use a file located anywhere in the file system. You will set the file path using a system property 
   named `geofence-ovr`. Such property can be set like that:
   ```
