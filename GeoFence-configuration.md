@@ -2,7 +2,7 @@ There are different aspects in GeoFence that may be configured:
 
 * the backend DBMS and related database,
 * the LDAP server,
-* the background map in the client.
+* the background map in the client (for the standalone GeoFence version)
 
 All configurations are performed by providing a property file to GeoFence, in which the various configurations will be set.
 
@@ -11,19 +11,26 @@ All configurations are performed by providing a property file to GeoFence, in wh
 GeoFence comes with some default values which are quite good for a test run. You will want anyway to reconfigure at least the backend database.
 Since the custom configuration will *override* the default values, the configuration file will also be called the *override* file.
 
-The override file is indicated to GeoFence using the system property named `geofence-ovr`. Such property can be set like that:
-```
-java .... -Dgeofence-ovr=file:/PATH/TO/OVR/FILE.properties ...
-```
+There are a couple of ways to setup the GeoFence override file:
 
-Please note that tomcat will run the file `CATALINA_BASE/bin/setenv.sh` if such file exists, so that's a good place to set system properties. 
+- If you are using the *embedded version*, use may use the fixed file inside the GeoServer data dir. It's located at `data/geofence/geofence-datasource-ovr.properties`.
+- You may use a file located anywhere in the file system. You will set the file path using a system property 
+  named `geofence-ovr`. Such property can be set like that:
+  ```
+  java .... -Dgeofence-ovr=file:/PATH/TO/OVR/FILE.properties ...
+  ```
 
-e.g.:
-```
-export CATALINA_HOME=/usr/local/java/tomcat
-export CATALINA_BASE=/var/tomcat/geofence
-export JAVA_OPTS="-Dgeofence-ovr=file:${CATALINA_BASE}/conf/gf-ovr.properties"
-```
+  This way of configuring the override file can be used both in the *embedded* and in the *standalone* version.
+
+  Please note that tomcat will run the file `CATALINA_BASE/bin/setenv.sh` if such file exists, so that's a good
+  place to set system properties. 
+
+  e.g.:
+  ```
+  export CATALINA_HOME=/usr/local/java/tomcat
+  export CATALINA_BASE=/var/tomcat/geofence
+  export JAVA_OPTS="-Dgeofence-ovr=file:${CATALINA_BASE}/conf/gf-ovr.properties"
+  ```
 
 # Database configuration
 
