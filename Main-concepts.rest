@@ -75,6 +75,23 @@ In order to make it clearer, here is a skeleton of the rule selection mechanism:
    #) if the action is **deny**, the request is not authorized. 
    #) if the action is **allow**, the request is authorized; the collected constraints, if any, shall be merged and applied.
 
+Constraints merging
+^^^^^^^^^^^^^^^^^^^
+
+The *constraints merging* is performed in the most restrictive way: 
+
+- resulting allowed area will be the intersection of all the allowed areas; 
+- resulting allowed attributes will be the intersection of the allowed attributes in every LIMIT rule, 
+  with the less permissive access: i.e.:
+        
+  ====== ====== ====== ====== ====== ====== ====== ====== ====== ======
+  Rule   Attr1  Attr2  Attr3  Attr4  Attr5  Attr6  Attr7  Attr8  Attr9  
+  ====== ====== ====== ====== ====== ====== ====== ====== ====== ======
+  Rule1  RW     RW     RW     RO     RO     RO     Deny   Deny   Deny
+  Rule2  RW     RO     Deny   RW     RO     Deny   RW     RO     Deny   
+  Result RW     RO     Deny   RO     RO     Deny   Deny   Deny   Deny
+  ====== ====== ====== ====== ====== ====== ====== ====== ====== ======
+
 Constraints
 ___________
 Constraints on the resource can be added only in ALLOWing rules.
