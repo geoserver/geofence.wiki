@@ -154,6 +154,21 @@ geofenceGlobalConfiguration.mapCenterLat=0
 geofenceGlobalConfiguration.mapZoom=2
 ```
 
+# Password encryption
+
+In case you are using GeoFence's own DB to store users (so it means we are in the standalone scenario), please note that it is possible (and highly advisable) to use a custom key for encrypting the credentials passwords in the DB by specifying the ``GEOFENCE_PWENCODER_KEY`` system property. 
+
+To do so, add ``-DGEOFENCE_PWENCODER_KEY=<your-key>`` to the JAVA_OPTS variable; for example in your ``CATALINA_BASE/bin/setenv.sh``:
+
+    export JAVA_OPTS="$JAVA_OPTS -DGEOFENCE_PWENCODER_KEY=<your-key>"
+
+Your custom key must be 16 characters long, or it will be ignored.
+
+Please note that if this property is added or modified after users are added to the DB, such users will not be able to authenticate properly, since the passwords can't be decrypted with a different encoding key.
+
+This means that **in case you need to set up this property, you have to do it before adding any user to GeoFence**, or you'll need to set the passwords again for all the users.
+
+
 # Other config
 
 Please look at this file  
