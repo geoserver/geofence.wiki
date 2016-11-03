@@ -55,7 +55,7 @@ Documentation
 * [How to install GeoFence](https://github.com/geoserver/geofence/wiki/GeoFence-installation)
 * [How to configure GeoFence](https://github.com/geoserver/geofence/wiki/GeoFence-configuration)
 * [How to build GeoFence](https://github.com/geoserver/geofence/wiki/Building-instructions)
-* [Database migration from version 2.X](https://github.com/geoserver/geofence/wiki/Database-upgrade-from-version-2.X)
+* [Database migration from version 2.X to 3.X](https://github.com/geoserver/geofence/wiki/Database-upgrade-from-version-2.X)
 * [Documentation Index](https://github.com/geoserver/geofence/wiki/Documentation-index)
 
 Community
