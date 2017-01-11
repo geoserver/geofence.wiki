@@ -21,8 +21,8 @@ For every operation, there will be details about:
     - e.g. in ``/users/id/{id}``, ``{id}`` is a path parameter, and an instance may be ``/users/id/100``
   - **Query parameters** are usually optional. They are explicitly denoted, such as in 
     *"Query param: cascade: when “true”, also removes all Rules referring to given user."*
-    They are appended at the end of the URL, separated from the base URL using a “?” character 
-    and separated each other by a “&” char. 
+    They are appended at the end of the URL, separated from the base URL using a "?" character 
+    and separated each other by a "&" char. 
 
     - e.g. /users/id/100?cascade=true
   - **Payload**: complex data transferred in the message body of the request.
@@ -58,42 +58,42 @@ ______
 Inserts a new user into the DB.
 
 - HTTP method: POST
-- Path: /
+- Path: ``/``
 - Params:
 
   - Payload: GSUser data encoded as text/xml: these are the available fields:
 
-    - enabled: see GSUser definition in glossary
-    - admin: see GSUser definition in glossary
-    - name: the username used when requesting resources to GeoServer
-    - password: only used when there is an authentication mechanism in place 
+    - ``enabled``: see GSUser definition in glossary
+    - ``admin``: see GSUser definition in glossary
+    - ``name``: the username used when requesting resources to GeoServer
+    - ``password``: only used when there is an authentication mechanism in place 
       that uses GeoFence DB as backend. May be left blank.
-    - fullname: only descriptive, may be left blank.
-    - emailAddress: may be left blank; not used directly by geofence.
-    - extId: an external identifier to assign to the user. 
+    - ``fullname``: only descriptive, may be left blank.
+    - ``emailAddress``: may be left blank; not used directly by geofence.
+    - ``extId``: an external identifier to assign to the user. 
       It’s nullable; if defined, it should be unique. 
       Only informative, not used by GeoFence.
-    - groups: the list of the userGroups the user belongs to. 
+    - ``groups``: the list of the userGroups the user belongs to. 
       A group may be identified either by id or by name.
 
     e.g.: 
-```
-<user enabled="true" admin="false">
-    <extId>ext_02</extId>
-    <name>name_02</name>
-    <password>pw_02</password>
-    <fullName>fullname_02</fullName>
-    <emailAddress>email_02</emailAddress>
-    <groups>
-        <group>
-            <id>1538</id>
-        </group>
-        <group>
-            <name>grp_02</name>
-        </group>
-    </groups>
-</user>
-```
+    ```
+    <user enabled="true" admin="false">
+        <extId>ext_02</extId>
+        <name>name_02</name>
+        <password>pw_02</password>
+        <fullName>fullname_02</fullName>
+        <emailAddress>email_02</emailAddress>
+        <groups>
+            <group>
+                <id>1538</id>
+            </group>
+            <group>
+                <name>grp_02</name>
+            </group>
+        </groups>
+    </user>
+    ```
 
 - Response: 
 
@@ -111,274 +111,325 @@ Update
 ______
 
 Updates info for an existing GSUser.
-HTTP method: PUT
-Path: either
-/id/{userId}  
-/name/{userName}
-Params: 
-userId: the id of the user in the DB
-userName: the name of the user in the DB
-Payload: GSUser, encoded as text/xml. 
-Refer to the Insert operation for the GSUser encoding.
-Only the fields that should be updated should be set in the payload.
-Note that some fields may not be updated, namely:
-extId
-name
-HTTP return codes
-200: ok
-400 bad request: error in the input data
-404: the user or one of the the requested groups has not been found.
-500: generic internal error
+
+- HTTP method: PUT
+- Path: either
+
+  - ``/id/{userId}``
+  - ``/name/{userName}``
+- Params:
+ 
+  - ``userId``: the id of the user in the DB
+  - ``userName``: the name of the user in the DB
+- Payload: GSUser, encoded as text/xml. 
+  Refer to the Insert operation for the GSUser encoding.
+  Only the fields that should be updated should be set in the payload.
+
+  Note that some fields may not be updated, namely:
+
+  - ``extId``
+  - ``name``
+- HTTP return codes
+
+  - 200: ok
+  - 400 bad request: error in the input data
+  - 404: the user or one of the the requested groups has not been found.
+  - 500: generic internal error
 
 Delete
 ______
 
-HTTP method: DELETE
-Path: either
-/id/{userId}
-/name/{userName}
-Params: 
-userId: 	the id of the user in the DB
-userName: 	the name of the user in the DB
-Query param: cascade: when “true”, also removes all Rules referring to given user.
-HTTP return codes
-200: ok
-404: user not found
-409 conflict: user is referenced in a rule (should not be returned when cascade=”true”)
-500: generic internal error
+- HTTP method: DELETE
+- Path: either
+
+  - ``/id/{userId}``
+  - ``/name/{userName}``
+- Params:
+
+  - ``userId``: 	the id of the user in the DB
+  - ``userName``: 	the name of the user in the DB
+- Query param: 
+
+  - ``cascade``: when "``true``", also removes all Rules referring to given user.
+- HTTP return codes
+
+  - 200: ok
+  - 404: user not found
+  - 409 conflict: user is referenced in a rule (should not be returned when ``cascade="true"``)
+  - 500: generic internal error
 
 Retrieve list
 _____________
 
 Returns an (optionally) paginated list of users. See also the count operation.
-HTTP method: GET
-Path: /
-Optional query params:
-nameLike 	An optional LIKE filter on the username.
-page 		In a paginated list, the page number, 0-based. 
-If not null, entries must be defined as well.
-entries  	In a paginated list, the number of entries per page. 
-If not null, page must be defined as well.
-Response: a list of basic data about existing users, as text/xml
-e.g.
-<UserList>
-   <User enabled="true">
-      <id>537</id>
-      <extId>ext_01</extId>
-      <userName>user_01</userName>
-   </User>
-   <User enabled="true">
-      <id>538</id>
-      <extId>ext_02</extId>
-      <userName>user_02</userName>
-   </User>
-</UserList>
 
-HTTP return codes
-200: ok
-500: generic internal error
+- HTTP method: GET
+- Path: ``/``
+- Optional query params:
+
+  - ``nameLike`` 	An optional LIKE filter on the username.
+  - ``page`` In a paginated list, the page number, 0-based.  
+    If not null, entries must be defined as well.
+  - ``entries`` In a paginated list, the number of entries per page.  
+    If not null, page must be defined as well.
+- Response: a list of basic data about existing users, as text/xml
+
+  e.g.
+  ```
+  <UserList>
+     <User enabled="true">
+        <id>537</id>
+        <extId>ext_01</extId>
+        <userName>user_01</userName>
+     </User>
+     <User enabled="true">
+        <id>538</id>
+        <extId>ext_02</extId>
+        <userName>user_02</userName>
+     </User>
+    </UserList>
+  ```
+
+- HTTP return codes
+
+  - 200: ok
+  - 500: generic internal error
 
 Count
 _____
 
 Returns the (optionally) filtered count of users.
-HTTP method: GET
-Path: /count
-Optional query params: 	
-nameLike 	An optional LIKE filter on the username.
-Response: the number of users matching the filter, as integer in text/plain
-HTTP return codes
-200: OK
-500: generic internal error
+
+- HTTP method: GET
+- Path: ``/count``
+- Optional query params: 	
+
+  - ``nameLike`` 	An optional LIKE filter on the username.
+- Response: the number of users matching the filter, as integer in text/plain
+- HTTP return codes
+
+  - 200: OK
+  - 500: generic internal error
 
 Retrieve single
 _______________
 
 Returns detailed info on a single user.
 
-HTTP method: GET
-Path: either
-/id/{userId} 
-/name/{userName}
-Response: the GSUser details, as text/xml. Refer to the Insert operation for the GSUser encoding. You may not get some fields, such as the password.
-HTTP return codes
-200: OK
-404: no user found with such id or name
-500: generic internal error
+- HTTP method: GET
+- Path: either
+
+  - ``/id/{userId}``
+  - ``/name/{userName}``
+- Response: the GSUser details, as text/xml. 
+  Refer to the Insert operation for the GSUser encoding. You may not get some fields, such as the password.
+- HTTP return codes
+
+  - 200: OK
+  - 404: no user found with such id or name
+  - 500: generic internal error
 
 Assign to UserGroup
 ___________________
 
 Adds a user into a userGroup
 
-HTTP method: PUT
-Path: one in
-/id/{userId}/group/id/{id}
-/id/{userId}/group/name/{groupName}
-/name/{userName}/group/id/{id}
-/name/{userName}/group/name/{groupName}
-HTTP return codes
-200: OK
-404: no user or group found with such id or name
-500: generic internal error
+- HTTP method: PUT
+- Path: one in
+ 
+  - ~/id/{userId}/group/id/{id}~
+  - ~/id/{userId}/group/name/{groupName}~
+  - ~/name/{userName}/group/id/{id}~
+  - /name/{userName}/group/name/{groupName}
+- HTTP return codes
+
+  - 200: OK
+  - 404: no user or group found with such id or name
+  - 500: generic internal error
 
 Remove from UserGroup
 _____________________
 
 Remove a user from userGroup
 
-HTTP method: DELETE
-Path: one in
-/id/{userId}/group/id/{id}
-/id/{userId}/group/name/{groupName}
-/name/{userName}/group/id/{id}
-/name/{userName}/group/name/{groupName}
-HTTP return codes
-200: OK
-404: no user found with such id or name
-500: generic internal error
+- HTTP method: DELETE
+- Path: one in
+
+  - /id/{userId}/group/id/{id}
+  - /id/{userId}/group/name/{groupName}
+  - /name/{userName}/group/id/{id}
+  - /name/{userName}/group/name/{groupName}
+- HTTP return codes
+
+  - 200: OK
+  - 404: no user found with such id or name
+  - 500: generic internal error
 
 Groups operations
 -----------------
 
 CRUD operations on user groups.
 
-Service base path: /groups
+Service base path: ``/groups``
 
 Insert 
 ______
 
 Inserts a new usergroup into the DB.
-HTTP method: POST
-Path: /
-Params:
-Payload: UserGroup data encoded as text/xml: these are the available fields:
-enabled: see Group definition in glossary
-name: the group name
-extId: an external identifier to assign to the user. It’s nullable; if defined, it should be unique. Only informative, not used by GeoFence.
 
-e.g.:
-<userGroup enabled="true">
+- HTTP method: POST
+- Path: /
+- Params:
+
+  - Payload: UserGroup data encoded as text/xml: these are the available fields:
+
+    - enabled: see Group definition in glossary
+    - name: the group name
+    - extId: an external identifier to assign to the user. It’s nullable; if defined, it should be unique. Only informative, not used by GeoFence.
+
+    e.g.:
+    ```
+    <userGroup enabled="true">
 	<extId>external_id_here</extId>
 	<name>sample group</name>
-</userGroup>
+    </userGroup>
+    ```
 
-Response: the id of the new group, as a long integer in plain text
-ETag: the id of the new group
-HTTP return codes
-201 created: ok
-400 bad request: error in the input data
-409 conflict: a group with the given name already exists
-500: generic internal error
+- Response: the id of the new group, as a long integer in plain text
+- ETag: the id of the new group
+- HTTP return codes
+
+  - 201 created: ok
+  - 400 bad request: error in the input data
+  - 409 conflict: a group with the given name already exists
+  - 500: generic internal error
 
 Update
 ______
 
 Updates info for an existing usergroup.
 
-HTTP method: PUT
-Path: either
-/id/{groupId}  
-/name/{groupName}
-Params: 
-groupId: the id of the group in the DB
-groupName: the name of the group in the DB
-Payload: UserGroup, encoded as text/xml. 
-Refer to the Insert operation for the UserGroup encoding.
-Only the fields that should be updated should be set in the payload.
-Note that some fields may not be updated, namely:
-extId
-name
-HTTP return codes
-200: ok
-400 bad request: error in the input data
-404: the group has not been found
-500: generic internal error
+- HTTP method: PUT
+- Path: either
+
+  - /id/{groupId}  
+  - /name/{groupName}
+- Params: 
+ 
+  - groupId: the id of the group in the DB
+  - groupName: the name of the group in the DB
+- Payload: UserGroup, encoded as text/xml. 
+
+  Refer to the Insert operation for the UserGroup encoding.
+  Only the fields that should be updated should be set in the payload.
+
+  Note that some fields may not be updated, namely:
+
+  - extId
+  - name
+- HTTP return codes
+
+  - 200: ok
+  - 400 bad request: error in the input data
+  - 404: the group has not been found
+  - 500: generic internal error
 
 Delete
 ______
 
-HTTP method: DELETE
-Path: either
-/id/{groupId}  
-/name/{groupName}
-Params: 
-groupId: the id of the group in the DB
-groupName: the name of the group in the DB
-Query param: cascade: when “true”, also removes all Rules referring to given group.
-HTTP return codes
-200: ok
-404: group not found
-409 conflict: group is referenced in a rule (should not be returned when cascade=”true”)
-500: generic internal error
+- HTTP method: DELETE
+- Path: either
+ 
+  - /id/{groupId}  
+  - /name/{groupName}
+- Params: 
+
+  - groupId: the id of the group in the DB
+  - groupName: the name of the group in the DB
+- Query param: 
+
+  - cascade: when “true”, also removes all Rules referring to given group.
+- HTTP return codes
+
+  - 200: ok
+  - 404: group not found
+  - 409 conflict: group is referenced in a rule (should not be returned when cascade=”true”)
+  - 500: generic internal error
 
 Retrieve list
 _____________
 
 Returns an (optionally) paginated list of groups. See also the count operation.
 
-HTTP method: GET
-Path: /
-Optional query params:
-nameLike 	An optional LIKE filter on the group name.
-page 		In a paginated list, the page number, 0-based. 
-If not null, entries must be defined as well.
-entries  	In a paginated list, the number of entries per page. 
-If not null, page must be defined as well.
-Response: a list of basic data about existing groups, as text/xml
-e.g.
-```
-<UserGroupList>
-   <UserGroup enabled="true">
-      <id>-1237460590</id>
-      <extId>ext_group1</extId>
-      <name>group1</name>
-      <dateCreation>2012-06-13T13:21:31.940+02:00</dateCreation>
-   </UserGroup>
-   <UserGroup enabled="true">
-      <id>-1237460589</id>
-      <extId>ext_group2</extId>
-      <name>group2</name>
-      <dateCreation>2012-06-13T13:21:31.940+02:00</dateCreation>
-   </UserGroup>
-</UserGroupList>
-```
+- HTTP method: GET
+- Path: /
+- Optional query params:
 
-HTTP return codes
-200: ok
-500: generic internal error
+  - nameLike 	An optional LIKE filter on the group name.
+  - page 		In a paginated list, the page number, 0-based. 
+    If not null, entries must be defined as well.
+  - entries  	In a paginated list, the number of entries per page. 
+    If not null, page must be defined as well.
+- Response: a list of basic data about existing groups, as text/xml
+  e.g.
+  ```
+  <UserGroupList>
+     <UserGroup enabled="true">
+        <id>-1237460590</id>
+        <extId>ext_group1</extId>
+        <name>group1</name>
+        <dateCreation>2012-06-13T13:21:31.940+02:00</dateCreation>
+     </UserGroup>
+     <UserGroup enabled="true">
+        <id>-1237460589</id>
+        <extId>ext_group2</extId>
+        <name>group2</name>
+        <dateCreation>2012-06-13T13:21:31.940+02:00</dateCreation>
+     </UserGroup>
+  </UserGroupList>
+  ```
+
+- HTTP return codes
+
+  - 200: ok
+  - 500: generic internal error
 
 Count
 _____
 
 Returns the (optionally) filtered count of groups.
 
-HTTP method: GET
-Path: /count
-Optional query params: 	
-nameLike 	An optional LIKE filter on the group name.
-Response: the number of groups matching the filter, as integer in text/plain
-HTTP return codes
-200: OK
-500: generic internal error
+- HTTP method: GET
+- Path: /count
+- Optional query params: 	
+
+  - nameLike 	An optional LIKE filter on the group name.
+- Response: the number of groups matching the filter, as integer in text/plain
+- HTTP return codes
+
+  - 200: OK
+  - 500: generic internal error
 
 Retrieve single
 _______________
 
 Returns detailed info on a single group.
 
-HTTP method: GET
-Path: either
-/id/{groupId}  
-/name/{groupName}
-Params: 
-groupId: the id of the group in the DB
-groupName: the name of the group in the DB
-Response: the UserGroup details, as text/xml. Refer to the Insert operation for the Group encoding. 
-HTTP return codes
-200: OK
-404: no group found with such id or name
-500: generic internal error
+- HTTP method: GET
+- Path: either
+
+  - /id/{groupId}  
+  - /name/{groupName}
+- Params: 
+
+  - groupId: the id of the group in the DB
+  - groupName: the name of the group in the DB
+- Response: the UserGroup details, as text/xml. Refer to the Insert operation for the Group encoding. 
+- HTTP return codes
+
+  - 200: OK
+  - 404: no group found with such id or name
+  - 500: generic internal error
 
 GSInstances operations
 ----------------------
