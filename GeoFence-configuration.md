@@ -92,6 +92,19 @@ geofenceEntityManagerFactory.jpaPropertyMap[hibernate.default_schema]=gfschema
 * the *schema* is the DB schema where the GeoFence tables will be located; the configured user should have insert/select/update grants on it; if hibernate is also requested to create the schema, some higher privileges are needed
 * username and password are the access credentials to the db.
 
+### DB Schema creation
+
+GeoFence should handle the creation of the database schema by itself; hibernate will do de magic, thanks to this configuration line in one of the override property files:
+```
+   geofenceEntityManagerFactory.jpaPropertyMap[hibernate.hbm2ddl.auto] = update
+```
+
+This property should be set to `update` only when first starting the GeoFence logic, then it can be set to `validate` or left blank.
+If you redefined the override files, you may have lost this setting, so you should put this line back in you configuration file.
+Also refer to [the comments in this file](https://github.com/geoserver/geofence/blob/v3.3.0/src/gui/web/src/main/resources/geofence-datasource-ovr.properties.sample#L28-L32).
+
+There used to be some [sql init files](https://github.com/geoserver/geofence/tree/v3.3.0/doc/setup/sql), but they are [quite outdated](https://github.com/geoserver/geofence/issues/22) and not aligned to the current model.
+
 ## H2 configuration
 
 GeoFence is configured to use H2 as default DBMS, so you don't need to redefine all of the DB properties in order to make it work.
