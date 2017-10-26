@@ -103,7 +103,7 @@ This property should be set to `update` only when first starting the GeoFence lo
 If you redefined the override files, you may have lost this setting, so you should put this line back in you configuration file.
 Also refer to [the comments in this file](https://github.com/geoserver/geofence/blob/v3.3.0/src/gui/web/src/main/resources/geofence-datasource-ovr.properties.sample#L28-L32).
 
-There used to be some [sql init files](https://github.com/geoserver/geofence/tree/v3.3.0/doc/setup/sql), but they are [quite outdated](https://github.com/geoserver/geofence/issues/22) and not aligned to the current model.
+In order not to rely on automatic schema update, which is usually not recommended in production envs, there used to be some [sql init files](https://github.com/geoserver/geofence/tree/v3.3.0/doc/setup/sql), but they are [quite outdated](https://github.com/geoserver/geofence/issues/22) and not aligned to the current model.
 
 ## H2 configuration
 
