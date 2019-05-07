@@ -144,12 +144,56 @@ geofenceEntityManagerFactory.jpaPropertyMap[hibernate.default_schema]=gfschema
 
 # LDAP server configuration
 
-TODO
+Basic connection configuration to LDAP server:
 ```
 geofenceLdapSource.url=ldap://localhost:10389
 geofenceLdapSource.base=dc=example,dc=com
 geofenceLdapSource.userDn=uid=admin,ou=system
 geofenceLdapSource.password=secret
+```
+Enabling LDAP DAOs:
+```
+geofence_dao_registry.selectedType=LDAP
+```
+
+Configuring user DAO:
+```
+gsUserDAO_LDAP.searchBase=ou=people
+gsUserDAO_LDAP.memberFilter=member={0}
+gsUserDAO_LDAP.enableHierarchicalGroups=true
+```
+These are the available properties:
+ * searchBase: root for searching users
+ * searchFilter: filter searching users
+ * memberFilter (e.g. memberFilter=member={0}): filter for membership (groups to users)
+ * nestedMemberFilter: filter for membership of groups inside other groups (defaults to memberFilter value)
+ * enableHierarchicalGroups (true / false): fetches groups in a hierarchical way
+ * maxLevelGroupsSearch: (defaults to inifinite): how deep to navigate groups hierarchically
+ * attributesMapper: mapping of LDAP attributes to user attributes, should be set on the geofenceLdapUserMapper object
+
+```
+geofenceLdapUserMapper.map[id] = distinguishedName
+geofenceLdapUserMapper.map[username] = cn
+geofenceLdapUserMapper.map[email] = mail
+geofenceLdapUserMapper.map[name] = givenName
+geofenceLdapUserMapper.map[surname] = sn
+```
+
+Configuring usergroup DAO:
+```
+userGroupDAO_LDAP.searchBase=ou=groups
+userGroupDAO_LDAP.searchFilter=objectClass=groupOfNames
+```
+These are the available properties:
+ * searchBase: root for searching groups
+ * searchFilter: filter searching groups
+ * attributesMapper: mapping of LDAP attributes to group attributes, should be set on the geofenceLdapGroupMapper object
+
+```
+geofenceLdapGroupMapper.map[id] = distinguishedName
+geofenceLdapGroupMapper.map[groupname] = cn
+geofenceLdapGroupMapper.map[member] = member
+
 ```
 
 # Background layers configuration
