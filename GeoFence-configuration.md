@@ -148,7 +148,7 @@ TODO
 ```
 geofenceLdapSource.url=ldap://localhost:10389
 geofenceLdapSource.base=dc=example,dc=com
-geofenceLdapSource.user=uid=admin,ou=system
+geofenceLdapSource.userDn=uid=admin,ou=system
 geofenceLdapSource.password=secret
 ```
 
