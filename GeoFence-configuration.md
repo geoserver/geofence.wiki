@@ -55,7 +55,7 @@ Some JDBC drivers are free and are already bundled in the geofence.war file (ver
   * postgis-jdbc-1.3.3.jar
   * postgresql-8.4-702.jdbc3.jar
 
-No JDBC drivers are provided for Oracle, since they are not free and you need to sign a license agreement before downloading them from the Oracle site **TODO: provide link here **.  
+No JDBC drivers are provided for Oracle, since they are not free and you need to sign a license agreement before downloading them from the [Oracle website](http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html).  
 If you need to use Oracle, please download the jdbc jar file and put it into `WEB-INF/lib` directory.
 
 ### Hibernate dialects 
@@ -130,7 +130,7 @@ geofenceEntityManagerFactory.jpaPropertyMap[hibernate.default_schema]=gfschema
 
 ## Oracle Spatial configuration
 
-* jdbc jar: Oracle jdbc drivers are not freely distributable, so you'll need to download the one you need from [Oracle website](http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html).
+* jdbc jar: Oracle jdbc drivers are not freely distributable, so you'll need to download the one you need from the [Oracle website](http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html).
 * hibernate spatial jar file: replace the dialect as explained above
 * sample config:
 ```
