@@ -33,4 +33,6 @@
       git push --tags
 
 - On the build server, build the new release
+- Retrieve the deployed war file (e.g.: https://repo.osgeo.org/repository/Geoserver-releases/org/geoserver/geofence/geofence-gui-web/3.4.5/geofence-gui-web-3.4.5.war)
+- Create a new release (https://github.com/geoserver/geofence/releases/new) 
 - On the master branch, update the README with the new info (updated version, link to the binary, ...)
