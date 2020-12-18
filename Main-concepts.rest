@@ -27,8 +27,8 @@ Rules
 -------
 A rule is defined by a priority value, a filter, an action, and optional constraints.
 
-.. image:: http://demo.geo-solutions.it/share/github/geofence/doc/GeoFence_rule_v02.png
-  :target: http://demo.geo-solutions.it/share/github/geofence/doc/GeoFence_rule_v02.svg
+
+.. image:: https://user-images.githubusercontent.com/717359/102611026-7c9e9200-412e-11eb-9bc9-1ebb2a40718f.png
 
 priority
    The priority is a positive integer number. When the filter selects the matching rules, the resulting rule list is sorted by priority. The lower the priority number, the highest the priority. Usually the first matching rule is the one that "wins" and determines the final result.
