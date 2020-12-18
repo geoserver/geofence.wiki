@@ -62,38 +62,16 @@ Action
 ______
 The Action specifies the outcome of the rule, if matched (by the filter) and selected (according to priority).
 
-The two main actions are **ALLOW** and **DENY**. If one of these actions is encountered, the outcome is straightforward.
+- **ALLOW**: merge all the LIMIT constraints and allow access to the resource.
+- **DENY**: discard all the LIMIT constraints and deny access to the resource.
+- **LIMIT**: add constraints to the final outcome. Constraints can be area constraints or access mode constraints.
 
-There's also the **LIMIT** action. **Limit** ing rules add constraints to the final outcome, if it's an **ALLOW** action. Constraints can be area constraints or access mode constraints.
+Please check the `rule matching page <https://github.com/geoserver/geofence/wiki/Rule-matching>`_ to understand how LIMIT constraints are merged.
 
-In order to make it clearer, here is a skeleton of the rule selection mechanism:
-
-1) Given a filter, read all matching rules;
-#) Reading the rules in the proper priority order, check:
-
-   1) if the action is **limit**, collect the constraints in this rule and go on examining the next rules
-   #) if the action is **deny**, the request is not authorized. 
-   #) if the action is **allow**, the request is authorized; the collected constraints, if any, shall be merged and applied.
-
-Constraints merging
-^^^^^^^^^^^^^^^^^^^
-
-The *constraints merging* is performed in the most restrictive way: 
-
-- resulting allowed area will be the intersection of all the allowed areas; 
-- resulting allowed attributes will be the intersection of the allowed attributes in every LIMIT rule, 
-  with the less permissive access: i.e.:
-        
-  ====== ====== ====== ====== ====== ====== ====== ====== ====== ======
-  Rule   Attr1  Attr2  Attr3  Attr4  Attr5  Attr6  Attr7  Attr8  Attr9  
-  ====== ====== ====== ====== ====== ====== ====== ====== ====== ======
-  Rule1  RW     RW     RW     RO     RO     RO     Deny   Deny   Deny
-  Rule2  RW     RO     Deny   RW     RO     Deny   RW     RO     Deny   
-  Result RW     RO     Deny   RO     RO     Deny   Deny   Deny   Deny
-  ====== ====== ====== ====== ====== ====== ====== ====== ====== ======
 
 Constraints
 ___________
+
 Constraints on the resource can be added only in ALLOWing rules.
 There are different kinds of constraints, and one ore more of them can be specified.
 
