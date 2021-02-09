@@ -2,12 +2,17 @@
 
 (Since 3.4.8).  
 
-In order to run persistence tests against PostGIS, run the mvn install with the `postgis` profile, 
+In order to run persistence tests against PostGIS, run the `mvn install` command with the `postgis` profile, 
 e.g.:
 
     mvn clean install -Ppostgis
 
-With this profile, the module `persistence-pg-test` will be included; it runs the very same set of tests implemented in the `persistence` module, but again a pg database called `geofence-test`; the db should be already there, accessible with credentials `geofence-test`/`geofence-test`.  
+With this profile, the module `persistence-pg-test` will be included; it runs the very same set of tests implemented in the `persistence` module, but against a pg database.
+
+You will need:
+- an existing local Postgres DB named `geofence_test`
+- the owner of the db is called `geofence_test` with password `geofence_test`.
+  
 If you need to change the test db access info, you have to edit the `core/persistence-pg-test/src/test/resources/geofence-datasource-ovr.properties` file.
 
 # REST integration tests
@@ -30,6 +35,16 @@ Then rebuild (or run the test goal) in the rest client module:
 
   and make sure the ``ConnectException`` stack traces are not dumped.
 
+
+## REST tests with postgis
+
+If you want to run the tests against a PostGIS DB, run the test server instance with:
+
+    mvn jetty:run -Dgeofence-datasource-file=src/main/resources/geofence-datasource-ovr-pg.properties -Ppostgis
+
+As in the previous test, you will need:
+- a local Postgres DB named `geofence_test`
+- the owner of the db is called `geofence_test` with password `geofence_test`
 
 # GeoServer integration
 
