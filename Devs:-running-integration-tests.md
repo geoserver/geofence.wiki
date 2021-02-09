@@ -46,7 +46,7 @@ As in the previous test, you will need:
 - a local Postgres DB named `geofence_test`
 - the owner of the db is called `geofence_test` with password `geofence_test`
 
-# GeoServer integration
+# GeoServer integration (GeoFence standalone)
 
 The tests in the GeoServer community module ``src/community/geofence`` will be skipped if no test server instance is found; this message will be printed for each skipped test:
 
@@ -65,3 +65,13 @@ Then rebuild (or run the test goal) in the ``geofence`` community module:
 - run
       
          mvn clean install
+
+## GeoServer tests with postgis
+
+If you want to run the tests against a PostGIS DB, run the test server instance with:
+
+    mvn jetty:run -Dgeofence-datasource-file=src/main/resources/geofence-datasource-ovr-pg.properties -Ppostgis
+
+As in the previous test, you will need:
+- a local Postgres DB named `geofence_test`
+- the owner of the db is called `geofence_test` with password `geofence_test`
