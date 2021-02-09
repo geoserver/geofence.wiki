@@ -7,4 +7,7 @@
 * [[First steps]]
 * [[GeoFence REST API]]
 * [[Documentation Index]]
-* [[Devs: running integration tests]]
+* Devs:
+  * [[Required tests before release]]
+  * [[Devs: running integration tests]]
+  * [[Creating a new release]]
