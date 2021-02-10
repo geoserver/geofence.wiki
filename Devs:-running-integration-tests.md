@@ -75,3 +75,36 @@ If you want to run the tests against a PostGIS DB, run the test server instance 
 As in the previous test, you will need:
 - a local Postgres DB named `geofence_test`
 - the owner of the db is called `geofence_test` with password `geofence_test`
+
+# GeoServer integration (GeoFence embedded)
+
+Build GeoServer and the GeoFence plugins:
+
+    cd <GEOSERVER_SOURCE_ROOT>/src
+    mvn clean install -Pgeofence -Pgeofence-server -T4
+
+The previous build will also create a `.war.` file with both geofence plugins dependencies, which are in conflict.
+Let's build a vanilla geoserver.war with sample data:
+
+    cd web/app
+    mvn clean install -Prelease
+
+Build the plugin ZIPs:
+
+    cd <GEOSERVER_SOURCE_ROOT>/src/release
+    mvn clean install 
+    cd ../..
+    mvn -f src/pom.xml assembly:single -N
+
+Create a new war with the `geofence-server` plugin:
+
+    cd <GEOSERVER_SOURCE_ROOT>
+    mkdir -p distribution/geoserver
+    unzip src/web/app/target/geoserver.war -d distribution/geoserver/
+    unzip src/target/release/geoserver-2.17-SNAPSHOT-geofence-server-plugin.zip -d distribution/geoserver/WEB-INF/lib/
+    cd distribution/geoserver/
+    zip -r ../geoserver.war *
+    cd ..
+    
+
+
