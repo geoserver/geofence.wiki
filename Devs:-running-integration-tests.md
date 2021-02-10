@@ -119,3 +119,28 @@ We can anyway send a REST request to store a new Rule, also including a Geometry
 
 
     curl -i  -u admin:geoserver -XPOST -d '<Rule><access>LIMIT</access><limits><allowedArea>MULTIPOLYGON (((1 1, 5 1, 5 5, 1 5, 1 1), (2 2, 3 2, 3 3, 2 3, 2 2)))</allowedArea></limits><priority>0</priority></Rule>' http://localhost:8080/geoserver/rest/geofence/rules -H "Content-type: application/xml"
+
+## Run the test in postGIS
+
+Edit the file `<GEOSERVER_DATA_DIR>/geofence/geofence-datasource-ovr.properties` and add the lines defining a postgis backend:
+
+    geofenceEntityManagerFactory.jpaPropertyMap[hibernate.hbm2ddl.auto]=create-drop
+    geofenceVendorAdapter.databasePlatform=org.hibernatespatial.postgis.PostgisDialect
+    geofenceDataSource.driverClassName=org.postgresql.Driver
+    geofenceDataSource.url=jdbc:postgresql://localhost:5432/geofence_test
+    geofenceDataSource.username=geofence_test
+    geofenceDataSource.password=geofence_test 
+
+Put the proper libraries in `webapps/geoserver/WEB-INF/lib/`:
+
+- Remove `hibernate-spatial-h2-geodb-1.1.3.2.jar` (version may change, see below)
+- Add [`hibernate-spatial-postgis-1.1.3.2.jar`](https://maven.geo-solutions.it/org/hibernatespatial/hibernate-spatial-postgis/1.1.3.2/hibernate-spatial-postgis-1.1.3.2.jar)
+- Add [`postgis-jdbc-1.5.2.jar`](http://www.hibernatespatial.org/repository/org/postgis/postgis-jdbc/1.5.2/postgis-jdbc-1.5.2.jar)
+
+Note:
+- `hibernate-spatial-*` versions may change: for instance
+  - `1.1.3.1` is needed for JTS<1.17.0, so GeoServer <= 2.17.2
+  - `1.1.3.2` is needed for JTS>=1.17.0, so GeoServer >= 2.17.3, 2.18, ...
+- `hibernate-spatial-*` specific DBMS will conflict, so you can only have one among `h2-geodb`, `postgis`, `oracle`.
+
+Then restart GeoServer and repeat the `curl` request.
