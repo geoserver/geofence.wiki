@@ -4,5 +4,5 @@
 - [ ] 3) Integration: REST tests on postgis - [instructions](https://github.com/geoserver/geofence/wiki/Devs%3A-running-integration-tests#rest-tests-with-postgis)
 - [ ] 4) Integration: GeoServer tests (GeoFence standalone) - [instructions](https://github.com/geoserver/geofence/wiki/Devs%3A-running-integration-tests#geoserver-integration-geofence-standalone)
 - [ ] 5) Integration: GeoServer tests on postgis (GeoFence standalone) - [instructions](https://github.com/geoserver/geofence/wiki/Devs%3A-running-integration-tests#geoserver-tests-with-postgis)
-- [ ] 6) Integration: GeoServer tests (GeoFence embedded) - TODO
-- [ ] 7) Integration: GeoServer tests on postgis (GeoFence embedded) TODO
+- [ ] 6) Integration: GeoServer tests (GeoFence embedded) - [instructions](https://github.com/geoserver/geofence/wiki/Devs:-running-integration-tests#geoserver-integration-geofence-embedded)
+- [ ] 7) Integration: GeoServer tests on postgis (GeoFence embedded) [instructions](https://github.com/geoserver/geofence/wiki/Devs:-running-integration-tests#run-the-test-in-postgis)
