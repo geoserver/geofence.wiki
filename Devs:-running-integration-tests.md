@@ -120,6 +120,11 @@ We can anyway send a REST request to store a new Rule, also including a Geometry
 
     curl -i  -u admin:geoserver -XPOST -d '<Rule><access>LIMIT</access><limits><allowedArea>MULTIPOLYGON (((1 1, 5 1, 5 5, 1 5, 1 1), (2 2, 3 2, 3 3, 2 3, 2 2)))</allowedArea></limits><priority>0</priority></Rule>' http://localhost:8080/geoserver/rest/geofence/rules -H "Content-type: application/xml"
 
+Retrieev all the rules:
+
+    curl -i  -u admin:geoserver http://localhost:8080/geoserver/rest/geofence/rules -H "Accept: application/json"
+
+
 ## Run the test in postGIS
 
 Edit the file `<GEOSERVER_DATA_DIR>/geofence/geofence-datasource-ovr.properties` and add the lines defining a postgis backend:
@@ -143,4 +148,4 @@ Note:
   - `1.1.3.2` is needed for JTS>=1.17.0, so GeoServer >= 2.17.3, 2.18, ...
 - `hibernate-spatial-*` specific DBMS will conflict, so you can only have one among `h2-geodb`, `postgis`, `oracle`.
 
-Then restart GeoServer and repeat the `curl` request.
+Then restart GeoServer and repeat the `curl` requests.
