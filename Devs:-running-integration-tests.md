@@ -78,6 +78,8 @@ As in the previous test, you will need:
 
 # GeoServer integration (GeoFence embedded)
 
+## Build a testable `war` file
+
 Build GeoServer and the GeoFence plugins:
 
     cd <GEOSERVER_SOURCE_ROOT>/src
@@ -106,5 +108,14 @@ Create a new war with the `geofence-server` plugin:
     zip -r ../geoserver.war *
     cd ..
     
+You can new run the geoserver.war file in tomcat or another container.
+
+## Run the test
+
+There are no automatic test.  
+We can't even run the GeoFence REST API client tests because some REST paths are mapped in GeoServer in a different way than in GeoFence (the users info for instance).
+
+We can anyway send a REST request to store a new Rule, also including a Geometry to check tht the spatial libraries are properly working:
 
 
+    curl -i  -u admin:geoserver -XPOST -d '<Rule><access>LIMIT</access><limits><allowedArea>MULTIPOLYGON (((1 1, 5 1, 5 5, 1 5, 1 1), (2 2, 3 2, 3 3, 2 3, 2 2)))</allowedArea></limits><priority>0</priority></Rule>' http://localhost:8080/geoserver/rest/geofence/rules -H "Content-type: application/xml"
