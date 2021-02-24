@@ -16,7 +16,10 @@ GeoServer | JTS | Declared GF | GF needed for PG | GF needed for H2
  2.17.0  | 1.16.1 | 3.4.6 | 3.4.6 | 3.4.6
 
 
-- GeoServer, from 2.17.3, depended from a newer JTS version. This change causes errors in hibernate-spatial when running in embedded mode using PostGIS. At the time the GS->GF dependncy was for version 2.4.6; this incompatibility was solved in 3.4.6.1 (#166)
+- GeoServer, from 2.17.3, depended from a newer JTS version. This change causes errors in `hibernate-spatial` when [GeoFence is running in embedded mode using PostGIS](https://github.com/geoserver/geofence/issues/166).  
+  `hibernate-spatial` issue was solved by recompiling it against JTS 1.17.0. This recompiled version is [`hibernate-spatial-postgis-1.1.3.2.jar`](https://maven.geo-solutions.it/org/hibernatespatial/hibernate-spatial-postgis/1.1.3.2/hibernate-spatial-postgis-1.1.3.2.jar).  
+  In order to fix the dependencies in GeoServer, GeoFence version 3.4.6.1 was released.   
+  Please note that 3.4.6.1 differs from 3.4.6 only in the `hibernate-spatial` dependency, so if you need to fix the postgis issue in a GeoServer 2.17.3, 2.17.4, 2.18.x(x<3), you only need to update `hibernate-spatial-postgis` to version `1.1.3.2`, leaving the GeoFence jars you already have in place.
 
 - API Changes: GeoFence version was bumped to 3.5.x. Related GeoServer client part was introduced on master 2.19.0.
   - #161 introduced an API change (SRID definition in area WKT)
