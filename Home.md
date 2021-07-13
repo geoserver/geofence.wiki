@@ -20,36 +20,6 @@ License
 ==================================================
 **GeoFence** core modules and GUI are free and Open Source software, released under the [GPL v2](http://www.gnu.org/licenses/gpl.html) license.
 
-Getting GeoFence
-==================================================
-
-You will need the **GeoFence** .war file, and the probe module to be installed into your GeoServer instance.
-
-This is the list of the currently available resources for using **GeoFence**:
-
-Stable
-------
-
-Stable branch of GeoFence (2.2) is compatible with GeoServer 2.6 and 2.7.
-
-* [Latest GeoFence **probe** for GeoServer **2.7.x**](http://ares.boundlessgeo.com/geoserver/2.7.x/community-latest/geoserver-2.7-SNAPSHOT-geofence-plugin.zip)
-* [Latest GeoFence **probe** for GeoServer **2.6.x**](http://ares.boundlessgeo.com/geoserver/2.6.x/community-latest/geoserver-2.6-SNAPSHOT-geofence-plugin.zip)
-
-* [Latest GeoFence 2.2 **.war** file]
-(http://ares.boundlessgeo.com/geofence/2.2.x/geofence-2.2.x-latest-war.zip)
-
-Master
-------
-Master branch of GeoFence (3.0) is compatible with GeoServer master (2.8).
-
-* [Latest GeoFence **probe** for GeoServer master **2.8.x**](http://ares.boundlessgeo.com/geoserver/master/community-latest/geoserver-2.8-SNAPSHOT-geofence-plugin.zip)
-
-* [Latest GeoFence 3.0 **.war** file](http://ares.boundlessgeo.com/geofence/master/geofence-master-latest-war.zip)
-
-
-Once you have downloaded the resources you need, please follow the instructions on the [GeoFence installation](https://github.com/geoserver/geofence/wiki/GeoFence-installation) wiki page.
-
-
 Documentation
 ==================================================
 * [How to install GeoFence](https://github.com/geoserver/geofence/wiki/GeoFence-installation)
