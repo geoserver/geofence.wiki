@@ -1,5 +1,5 @@
 In order to install GeoFence, you need the `geofence.war` file.  
-Please refer to the main page, where you can find [links to the downloadable resources](https://github.com/geoserver/geofence/wiki#installing-geofence), or to the [[Building instructions]] page if you like to build GeoFence by yourself.
+Please refer to the main page, where you can find [links to the downloadable resources](https://github.com/geoserver/geofence#getting-geofence), or to the [[Building instructions]] page if you like to build GeoFence by yourself.
 
 Beside the GeoFence main webapp, you will also need the GeoServer module (called "*probe*"), that allows GeoServer to know about GeoFence and perform the authorization requests. As for the `.war` file, you can find the links for downloading the needed files in the project main page, or you can build them by yourself.
 
