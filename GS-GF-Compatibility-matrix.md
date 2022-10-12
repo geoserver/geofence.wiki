@@ -31,3 +31,32 @@ GeoServer | JTS | Declared GF | GF needed for PG | GF needed for H2
   - #163 introduced an API change (Clip area and area restriction mode)
 
 - GeoFence 3.4.7 and 3.4.8 were deprecated in favor of 3.5.0, because they suffered of the JTS upgrade compatibility issue.
+
+---
+
+Here a coarser version match list, also reporting older versions:
+
+| GeoFence         | GeoServer  |   Main changes                        |
+|------------------|------------|---------------------------------------|
+| 3.5.x<br/>- nightly: [3.5.x]  | 2.19.x ([client][2.19_client]) ([embedded][2.19_embedded]) | DTO changes in restricted area: wkt, clip |
+| 3.4.x<br/>- stable: [3.4.6.1] | 2.18.x ([client][2.18_client]) ([embedded][2.18_embedded]) <br/> 2.17.x ([client][2.17_client]) ([embedded][2.17_embedded]) | JTS Version update <br/> Minor DTO changes |
+| 3.3.x            | | LDAP improvements <br/> Minor DTO changes |
+| 3.2.x            | 2.12  <br/> 2.11  <br/> 2.10  <br/> 2.9 | Spring 4, JDK 8                       |
+| 3.1.x            | >=2.8.2  | Handle Workspace admin <br/> (feature for embedded version only)
+| 3.0.x            | 2.8.0, 2.8.1        | GeoFence embedded into GeoServer  <br/>(Only for older 2.8 releases; Not recommended)
+| 2.2.x| 2.7 <br/> 2.6  |
+
+[3.5.x]: https://build.geoserver.org/geofence/nightly/3.5.x/geofence-3.5.x-latest-war.zip
+[3.4.x]: https://build.geoserver.org/geofence/3.4.x/geofence-3.4.x-latest-war.zip
+[3.4.6]: https://github.com/geoserver/geofence/releases/download/v3.4.6/geofence.war
+[3.4.6.1]: https://github.com/geoserver/geofence/releases/download/v3.4.6.1/geofence.war
+[3.3.x]: https://build.geoserver.org/geofence/3.3.x/geofence-3.3.x-latest-war.zip
+[3.3.0]: https://build.geoserver.org/geofence/TODO
+
+
+[2.19_client]:   https://build.geoserver.org/geoserver/2.19.x/ext-latest/geoserver-2.19-SNAPSHOT-geofence-plugin.zip
+[2.19_embedded]: https://build.geoserver.org/geoserver/2.19.x/ext-latest/geoserver-2.19-SNAPSHOT-geofence-server-plugin.zip
+[2.18_client]:   https://build.geoserver.org/geoserver/2.18.x/ext-latest/geoserver-2.18-SNAPSHOT-geofence-plugin.zip
+[2.18_embedded]: https://build.geoserver.org/geoserver/2.18.x/ext-latest/geoserver-2.18-SNAPSHOT-geofence-server-plugin.zip
+[2.17_client]:   https://build.geoserver.org/geoserver/2.17.x/ext-latest/geoserver-2.17-SNAPSHOT-geofence-plugin.zip
+[2.17_embedded]: https://build.geoserver.org/geoserver/2.17.x/ext-latest/geoserver-2.17-SNAPSHOT-geofence-server-plugin.zip
