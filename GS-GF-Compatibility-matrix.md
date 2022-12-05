@@ -32,6 +32,17 @@ GeoServer | JTS | Declared GF | GF needed for PG | GF needed for H2
 
 - GeoFence 3.4.7 and 3.4.8 were deprecated in favor of 3.5.0, because they suffered of the JTS upgrade compatibility issue.
 
+
+### A note about `main` and `master` branches
+
+Please disregard the `master` branch, since dev branch is `main`.
+
+`master` evolved (with breaking changes for the standalone version) from the 3.4, but it was never used (there are no tags on it).
+Its "3.5" version in pom file was the next in line version from 3.4, but it was never released.
+The "real" (released) 3.5 tags are on main, not master.
+
+When github introduced the `main` branch, we created `main` on the GeoFence branch that at that time was the most advanced, that is 3.5.x.
+
 ---
 
 Here a coarser version match list, also reporting older versions:
