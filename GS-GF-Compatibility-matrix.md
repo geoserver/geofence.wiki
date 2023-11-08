@@ -16,12 +16,9 @@ GeoServer | JTS    | Declared GF | GF needed for PG | GF needed for H2
  ~~2.18.3~~|1.17.1 | *3.5.0*| 
  2.18.1-2 | 1.17.1 | 3.4.6  |~~3.4.6.1~~| 3.4.6 or 3.4.6.1
  2.18.0   | 1.17.1 | 3.4.2  | ~~3.4.6.1~~| 3.4.6 or 3.4.6.1
- 2.17.5 (last) | 1.17.0 | 3.4.6.1 | 3.4.6.1 | 3.4.6 or 3.4.6.1
- 2.17.4  | 1.17.0 | 3.4.6 | ~~3.4.6.1~~| 3.4.6 or 3.4.6.1
- **2.17.3**  | 1.17.0 | 3.4.6 | ~~3.4.6.1~~| 3.4.6 or 3.4.6.1
- 2.17.2  | 1.16.1 | 3.4.6 | 3.4.6 | 3.4.6
- 2.17.1  | 1.16.1 | 3.4.6 | 3.4.6 | 3.4.6
- 2.17.0  | 1.16.1 | 3.4.6 | 3.4.6 | 3.4.6
+ 2.17.5-x | 1.17.0 | 3.4.6.1 | 3.4.6.1 | 3.4.6 or 3.4.6.1
+ 2.17.3-4 | 1.17.0 | 3.4.6 | ~~3.4.6.1~~| 3.4.6 or 3.4.6.1
+ 2.17.0-2 | 1.16.1 | 3.4.6 | 3.4.6 | 3.4.6
 
 
 - GeoServer, from 2.17.3, depended from a newer JTS version. This change causes errors in `hibernate-spatial` when [GeoFence is running in embedded mode using PostGIS](https://github.com/geoserver/geofence/issues/166).  
