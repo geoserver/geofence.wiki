@@ -57,7 +57,8 @@ Notes -- breaking changes that require version alignment between GS and GF:
 - [3.7]:  
   Version 3.7 introduces some major changes:
   - JDK11 compatibility: some deps are changes in order to allow building and running with Java11. 
-  - GWT GUI removed: most of the client libraries are not JDK11 compliant, so the whole webapp has been removed. Until a [new war is implemented](https://github.com/geoserver/geofence/issues/253), GF can only be used in embedded mode.
+  - GWT GUI removed: most of the client libraries are not JDK11 compliant, so the whole webapp has been removed. Until a [new war is implemented](https://github.com/geoserver/geofence/issues/253), GF can only be used in embedded mode.    
+    Since API between 3.6 and 3.7 is not changed, it should be possibile to use the 3.6.0 or 3.6.1 standalone war with a GeoServer 2.24 or 2.25; this has not been tested anyway.
   - GeoTools 30: massive package renaming to remove opengis packages.
 
 
