@@ -3,12 +3,14 @@ Strikethrough versions will behave badly.
 
 GeoServer |  Declared GF | Notes
 ----------|----------|----------
- 2.25     | 3.7-RC |
- 2.24.0-x | 3.7-RC |
- 2.23.0-x | 3.6.0  | DTO changes (subfield) <sup>[3.6.0]</sup>
- 2.22.0-x | 3.5.1  | Improve filtering by role <sup>[3.5.1]</sup>
- 2.21.2-x | 3.5.1  | Improve filtering by role <sup>[3.5.1]</sup>
- 2.21.0-1 | 3.5.0  |
+ 2.25     | 3.7.x  | Missing standalone .war <sup>[3.7]</sup>
+ 2.24.x   | 3.7.1  | Log working <sup>[log4j]</sup>. Missing standalone .war <sup>[3.7]</sup>
+ 2.24.0-x | 3.7-RC | JDK11, GeoTools 30, Missing standalone .war <sup>[3.7]</sup>. Log not working  <sup>[log4j]</sup>
+ 2.23.x   | 3.6.1  | Log working  <sup>[log4j]</sup>
+ 2.23.0-3 | 3.6.0  | DTO changes (subfield) <sup>[3.6.0]</sup>. Log not working  <sup>[log4j]</sup>
+ 2.22.0-x | 3.5.1  | Improve filtering by role <sup>[3.5.1]</sup>.  Log not working  <sup>[log4j]</sup>
+ 2.21.2-x | 3.5.1  | Improve filtering by role <sup>[3.5.1]</sup>. Log not working <sup>[log4j]</sup>
+ 2.21.0-1 | 3.5.0  | Log not working  <sup>[log4j]</sup>
  2.20.6-x | 3.5.1  | Improve filtering by role <sup>[3.5.1]</sup>
  2.20.0-5 | 3.5.0  |
  2.19.0-x | 3.5.0  | DTO changes (restricted area, clip) <sup>[3.5.0]</sup>
@@ -47,6 +49,16 @@ Notes -- breaking changes that require version alignment between GS and GF:
   GeoFence modules have been heavily refactored in order to be able to handle authorization for WPS calls ([GEOS-10680](https://osgeo-org.atlassian.net/browse/GEOS-10680), [GEOS-10682](https://osgeo-org.atlassian.net/browse/GEOS-10682))
   The work on GeoServer was implemented on 2.23 and was not backported given the complexity of the refactoring.
 
+- [log4j]:  
+  Since 2.21.0 GeoServer moved from log4j to log4j2 ([GEOS-10426](https://osgeo-org.atlassian.net/browse/GEOS-10426)).   
+  GeoFence was still dependent to logj4, so DAOs and services were not outputting anything in embedded mode.
+  - Issue [#251](https://github.com/geoserver/geofence/issues/251) (Upgrade log4j) was only solved for branch 2.23 with version 3.6.1 and for 2.24 and 2.25 since version 3.7.1.
+
+- [3.7]:  
+  Version 3.7 introduces some major changes:
+  - JDK11 compatibility: some deps are changes in order to allow building and running with Java11. 
+  - GWT GUI removed: most of the client libraries are not JDK11 compliant, so the whole webapp has been removed. Until a [new war is implemented](https://github.com/geoserver/geofence/issues/253), GF can only be used in embedded mode.
+  - GeoTools 30: massive package renaming to remove opengis packages.
 
 
 ### A note about `main` and `master` branches
