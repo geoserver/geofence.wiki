@@ -1,26 +1,26 @@
 Here a compatibility matrix for GS and GF versions.  
 Strikethrough versions will behave badly.
 
-GeoServer | JTS    | Declared GF | Notes
-----------|--------|--------|----------
- 2.25     | 1.19.0 | 3.7-RC |
- 2.24.0-x | 1.19.0 | 3.7-RC |
- 2.23.0-x | 1.19.0 | 3.6.0  |
- 2.22.0-x | 1.19.0 | 3.5.1  |
- 2.21.2-x | 1.18.2 | 3.5.1  |
- 2.21.0-1 | 1.18.2 | 3.5.0  |
- 2.20.6-x | 1.18.2 | 3.5.1  |
- 2.20.0-5 | 1.18.2 | 3.5.0  |
- 2.19.0-x | 1.18.1 | 3.5.0  | DTO changes (restricted area, clip) <sup>[3.5.0]</sup>
- 2.18.4-x | 1.17.1 | 3.4.6.1|
- ~~2.18.3~~|1.17.1 | *3.5.0*|  
- ~~2.18.1-2~~ | 1.17.1 | 3.4.6  |Use 3.4.6.1 for PG in embedded mode <sup>[JTS]</sup>
- ~~2.18.0~~   | 1.17.1 | 3.4.2  |Use 3.4.6.1 for PG in embedded mode <sup>[JTS]</sup>
- 2.17.5-x | 1.17.0 | 3.4.6.1 |
- ~~2.17.3-4~~ | 1.17.0 | 3.4.6 | Use 3.4.6.1 for PG in embedded mode <sup>[JTS]</sup>
- 2.17.0-2 | 1.16.1 | 3.4.6 | 
+GeoServer |  Declared GF | Notes
+----------|----------|----------
+ 2.25     | 3.7-RC |
+ 2.24.0-x | 3.7-RC |
+ 2.23.0-x | 3.6.0  | DTO changes (subfield) <sup>[3.6.0]</sup>
+ 2.22.0-x | 3.5.1  | Improve filtering by role <sup>[3.5.1]</sup>
+ 2.21.2-x | 3.5.1  | Improve filtering by role <sup>[3.5.1]</sup>
+ 2.21.0-1 | 3.5.0  |
+ 2.20.6-x | 3.5.1  | Improve filtering by role <sup>[3.5.1]</sup>
+ 2.20.0-5 | 3.5.0  |
+ 2.19.0-x | 3.5.0  | DTO changes (restricted area, clip) <sup>[3.5.0]</sup>
+ 2.18.4-x     | 3.4.6.1| JTS 1.17.1
+ ~~2.18.3~~   | *3.5.0*| JTS 1.17.1 
+ ~~2.18.1-2~~ | 3.4.6  | JTS 1.17.1: Use 3.4.6.1 for PG in embedded mode <sup>[JTS]</sup>
+ ~~2.18.0~~   | 3.4.2  | JTS 1.17.1: Use 3.4.6.1 for PG in embedded mode <sup>[JTS]</sup>
+ 2.17.5-x     | 3.4.6.1| JTS 1.17.0
+ ~~2.17.3-4~~ | 3.4.6  | JTS 1.17.0: Use 3.4.6.1 for PG in embedded mode <sup>[JTS]</sup>
+ 2.17.0-2     | 3.4.6  | JTS 1.16.1
 
-Notes:
+Notes -- breaking changes that require version alignment between GS and GF:
 - [JTS]:  
   GeoServer, from 2.17.3, depended from a newer JTS version. This change causes errors in `hibernate-spatial` when 
   [GeoFence is running in embedded mode using PostGIS](https://github.com/geoserver/geofence/issues/166).  
@@ -29,14 +29,24 @@ Notes:
   Please note that 3.4.6.1 differs from 3.4.6 only in the `hibernate-spatial` dependency, so if you need to fix the postgis issue in a GeoServer 2.17.3, 2.17.4, 2.18.x(x<3), you only need to update `hibernate-spatial-postgis` to version `1.1.3.2`, leaving the GeoFence jars you already have in place.
 
 - [3.5.0]:  
-  3.5.0 introduces some DTO changes related to
-  clipping restricted areas ([GEOS-9831](https://osgeo-org.atlassian.net/browse/GEOS-9831)) and 
-  CRS flexibility in restricted areas ([GEOS-9830](https://osgeo-org.atlassian.net/browse/GEOS-9830)).   
-  Related GeoServer client part was [introduced on master 2.19.0 and backported to 2.18.x](https://github.com/geoserver/geoserver/pulls?q=is%3Apr+GEOS-9830)
-  Main issues in GeoFence are:
-  - [#161](https://github.com/geoserver/geofence/issues/161) introduced an API change (SRID definition in area WKT)
-  - [#163](https://github.com/geoserver/geofence/issues/163) introduced an API change (Clip area and area restriction mode)
+  3.5.0 introduces some API DTO changes related to
+  - Clip area and area restriction mode: [#161](https://github.com/geoserver/geofence/issues/161), [GEOS-9831](https://osgeo-org.atlassian.net/browse/GEOS-9831)
+  - SRID definition in area WKT: [#163](https://github.com/geoserver/geofence/issues/163), [GEOS-9830](https://osgeo-org.atlassian.net/browse/GEOS-9830).   
+
+  Related GeoServer client part was [introduced on master 2.19.0 and backported to 2.18.x](https://github.com/geoserver/geoserver/pulls?q=is%3Apr+GEOS-9830)   
+
   GeoFence ~~3.4.7~~ and ~~3.4.8~~ were deprecated in favor of 3.5.0, because they suffered of the JTS upgrade compatibility issue.
+
+- [3.5.1]:  
+  3.5.1 introduces some changes related to group authorization. DTO are not changed but group listing in RuleFilter changes some semantics.   
+  - Improve filtering by role: [#222](https://github.com/geoserver/geofence/issues/222), [GEOS-10625](https://osgeo-org.atlassian.net/browse/GEOS-10625), [GS PRs](https://github.com/geoserver/geoserver/pulls?q=is%3Apr+++GEOS-10625)
+
+- [3.6.0]:  
+  3.6.0 introduces some API DTO changes related to increased specification in the rules filterings ([#226](https://github.com/geoserver/geofence/issues/226)) in order to improve control on WPS processes ([#225](https://github.com/geoserver/geofence/issues/225)).    
+  GeoServer needed some improvements on the handling of the nested WPS calls ([GEOS-10681](https://osgeo-org.atlassian.net/browse/GEOS-10681)).   
+  GeoFence modules have been heavily refactored in order to be able to handle authorization for WPS calls ([GEOS-10680](https://osgeo-org.atlassian.net/browse/GEOS-10680), [GEOS-10682](https://osgeo-org.atlassian.net/browse/GEOS-10682))
+  The work on GeoServer was implemented on 2.23 and was not backported given the complexity of the refactoring.
+
 
 
 ### A note about `main` and `master` branches
