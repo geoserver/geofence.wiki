@@ -4,9 +4,12 @@ GeoFence
 **GeoFence** is a java web application that provides an advanced authentication/authorization engine for [GeoServer](http://www.geoserver.org) using the interface 
 described in [GSIP 57](http://geoserver.org/display/GEOS/GSIP+57+-+Improving+GeoServer+authorization+framework).
 
-**GeoFence** provides a graphical user interface to administer GeoServer users and authorization rules. Furthermore, a quite complete [REST API](https://github.com/geoserver/geofence/wiki/REST-API) allows the programmatic administration of the rules and their ancillary data.
-
 Once integrated with **GeoFence**, GeoServer will send authorization queries to GeoFence using a configurable internal protocol (by default it uses Spring remoting over HTTP).
+
+**GeoFence** provides a complete [REST API](https://github.com/geoserver/geofence/wiki/REST-API) for the programmatic administration of the rules and their ancillary data.  
+**GeoFence** also used to provide a graphical user interface to administer GeoServer users and authorization rules upto versione 3.6. 
+The upgrade to JDK11 dropped the support for the used client libraries, so since versione 3.7 the only way to interact with a standalone GeoFence is through its API.
+
 
 ### Running modes
 
