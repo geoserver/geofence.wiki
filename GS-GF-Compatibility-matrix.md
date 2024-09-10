@@ -35,7 +35,8 @@ Notes -- breaking changes that require version alignment between GS and GF:
   - Clip area and area restriction mode: [#161](https://github.com/geoserver/geofence/issues/161), [GEOS-9831](https://osgeo-org.atlassian.net/browse/GEOS-9831)
   - SRID definition in area WKT: [#163](https://github.com/geoserver/geofence/issues/163), [GEOS-9830](https://osgeo-org.atlassian.net/browse/GEOS-9830).   
 
-  Related GeoServer client part was [introduced on master 2.19.0 and backported to 2.18.x](https://github.com/geoserver/geoserver/pulls?q=is%3Apr+GEOS-9830)   
+  Related GeoServer client part was [introduced on master 2.19.0 and backported to 2.18.x](https://github.com/geoserver/geoserver/pulls?q=is%3Apr+GEOS-9830).  
+  The DTO changes backported on 2.18.x (only released on 2.18.3) broke some external integrations (GeoNode), so it was reverted ([GEOS-10094](https://osgeo-org.atlassian.net/browse/GEOS-10094)). 2.18.4 was back on GeoFence 3.4.6.1, using the old DTOs.
 
   GeoFence ~~3.4.7~~ and ~~3.4.8~~ were deprecated in favor of 3.5.0, because they suffered of the JTS upgrade compatibility issue.
 
