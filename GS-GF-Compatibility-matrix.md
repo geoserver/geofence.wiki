@@ -3,9 +3,12 @@ Strikethrough versions will behave badly.
 
 GeoServer |  Declared GF | Notes
 ----------|----------|----------
- 2.25     | 3.7.x  | Added GUI-less .war <sup>[3.7]</sup>
- 2.24.x   | 3.7.1  | Log working <sup>[log4j]</sup>. Missing standalone .war <sup>[3.7]</sup>
- 2.24.0-x | 3.7-RC | JDK11, GeoTools 30, Missing standalone .war <sup>[3.7]</sup>. Log not working  <sup>[log4j]</sup>
+ 2.26.x   | 3.7.2  | 
+ 2.26.0   | 3.7.x  | *(stuff in 3.7.2 already in)*
+ 2.25.x   | 3.7.2  | Added GUI-less .war <sup>[3.7]</sup>
+ 2.25.0-4 | 3.7.x  | *(stuff in 3.7.2 already in)*
+ 2.24.1-5 | 3.7.1  | Log working <sup>[log4j]</sup>. Missing standalone .war <sup>[3.7]</sup>
+ 2.24.0   | 3.7-RC | JDK11, GeoTools 30, Missing standalone .war <sup>[3.7]</sup>. Log not working  <sup>[log4j]</sup>
  2.23.x   | 3.6.1  | Log working  <sup>[log4j]</sup>
  2.23.0-3 | 3.6.0  | DTO changes (subfield) <sup>[3.6.0]</sup>. Log not working  <sup>[log4j]</sup>
  2.22.0-x | 3.5.1  | Improve filtering by role <sup>[3.5.1]</sup>.  Log not working  <sup>[log4j]</sup>
