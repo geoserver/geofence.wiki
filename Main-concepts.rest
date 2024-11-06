@@ -73,7 +73,7 @@ Constraints
 ___________
 
 Constraints on the resource can be added only in ALLOWing rules.
-There are different kinds of constraints, and one ore more of them can be specified.
+There are different kinds of constraints, and one or more of them can be specified.
 
 allowed area
    an optional multipolygon constraints. It may be used wherever it applies: e.g.: ``getMap`` requests will be cropped, and only the graphical part internal to the multipolygon will be drawn. ``getFeatures`` will only return features that are internal or that intersect with the restriction multipolygon.
@@ -84,7 +84,7 @@ cql_filter_read, cql_filter_write
 available_styles
    restrict the list of the available styles for the layer filtered in the current rule. It may be useful to remove the styles that use one or more inaccessible attributes.
 default_style
-   override the default style for the the layer filtered in the current rule.
+   override the default style for the layer filtered in the current rule.
 catalog mode
    sets the `catalog mode <http://docs.geoserver.org/stable/en/user/security/layer.html#catalog-mode>`_ for the layer defined in the selected rule. Note that the *catalog mode* behaviour could interact with the access mode, so you may have to set an ``EXCLUDE`` value in the ``cql_filter_read``.
 
