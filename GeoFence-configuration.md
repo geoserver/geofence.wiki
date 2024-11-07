@@ -52,7 +52,7 @@ Some JDBC drivers are free and are already bundled in the geofence.war file (ver
 * for H2
   * h2-1.3.172.jar
 * for PostGreSQL+PostGIS
-  * postgis-jdbc-1.3.3.jar
+  * postgis-jdbc-1.3.3.jar (also downloadable from [here](https://repo1.maven.org/maven2/org/postgis/postgis-jdbc/1.3.3/postgis-jdbc-1.3.3.jar))
   * postgresql-8.4-702.jdbc3.jar
 
 No JDBC drivers are provided for Oracle, since they are not free and you need to sign a license agreement before downloading them from the [Oracle website](http://www.oracle.com/technetwork/database/features/jdbc/index-091264.html).  
@@ -70,9 +70,9 @@ You may do this by either:
 For your convenience, the geofence `.war` file already packs some dialect jar files. You only need to replace the default one with the one you need. 
 
 In `WEB-INF/spatial-lib/` you will find these files:
-* hibernate-spatial-h2-geodb-1.1.1.jar
-* hibernate-spatial-oracle-1.1.1.jar
-* hibernate-spatial-postgis-1.1.1.jar
+* hibernate-spatial-h2-geodb-1.1.3.2.jar (also downloadable from [here]( https://maven.geo-solutions.it/org/hibernatespatial/hibernate-spatial-h2-geodb/1.1.3.2/hibernate-spatial-h2-geodb-1.1.3.2.jar))
+* hibernate-spatial-oracle-1.1.3.2.jar (also downloadable from [here](https://maven.geo-solutions.it/org/hibernatespatial/hibernate-spatial-oracle/1.1.3.2/hibernate-spatial-oracle-1.1.3.2.jar))
+* hibernate-spatial-postgis-1.1.3.2.jar (also downloadable from [here](https://maven.geo-solutions.it/org/hibernatespatial/hibernate-spatial-postgis/1.1.3.2/hibernate-spatial-postgis-1.1.3.2.jar))
 
 ## Database configuration
 
