@@ -48,7 +48,7 @@ As in the previous test, you will need:
 
 # GeoServer integration (GeoFence standalone)
 
-The tests in the GeoServer community module ``src/community/geofence`` will be skipped if no test server instance is found; this message will be printed for each skipped test:
+The tests in the GeoServer module ``src/extension/geofence/geofence`` will be skipped if no test server instance is found; this message will be printed for each skipped test:
 
         Skipping test in AccessManagerTest as GeoFence service is down: in order to run this test you need the services to be running on port 9191
 
@@ -59,9 +59,9 @@ In order to run the test server instance:
       
          mvn jetty:run
 
-Then rebuild (or run the test goal) in the ``geofence`` community module:
+Then rebuild (or run the test goal) in the ``geofence`` client module:
 
-- go to ``src/community/geofence``
+- go to ``src/extension/geofence/geofence``
 - run
       
          mvn clean install
