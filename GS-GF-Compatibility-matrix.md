@@ -1,8 +1,9 @@
 Here a compatibility matrix for GS and GF versions.  
 Strikethrough versions will behave badly.
 
-GeoServer |  Declared GF | Notes
+GeoServer | Declared GF | Notes
 ----------|----------|----------
+ 2.27.x   | 3.8.x<sup>[3.8]</sup>  | Major libs refactoring, hibernate upgrade
  2.26.x   | 3.7.2  | 
  2.26.0   | 3.7.x  | *(stuff in 3.7.2 already in)*
  2.25.x   | 3.7.2  | Added GUI-less .war <sup>[3.7]</sup>
@@ -26,12 +27,34 @@ GeoServer |  Declared GF | Notes
  2.17.0-2     | 3.4.6  | JTS 1.16.1
 
 Notes -- breaking changes that require version alignment between GS and GF:
-- [JTS]:  
-  GeoServer, from 2.17.3, depended from a newer JTS version. This change causes errors in `hibernate-spatial` when 
-  [GeoFence is running in embedded mode using PostGIS](https://github.com/geoserver/geofence/issues/166).  
-  `hibernate-spatial` issue was solved by recompiling it against JTS 1.17.0. This recompiled version is [`hibernate-spatial-postgis-1.1.3.2.jar`](https://maven.geo-solutions.it/org/hibernatespatial/hibernate-spatial-postgis/1.1.3.2/hibernate-spatial-postgis-1.1.3.2.jar).  
-  In order to fix the dependencies in GeoServer, GeoFence version 3.4.6.1 was released.   
-  Please note that 3.4.6.1 differs from 3.4.6 only in the `hibernate-spatial` dependency, so if you need to fix the postgis issue in a GeoServer 2.17.3, 2.17.4, 2.18.x(x<3), you only need to update `hibernate-spatial-postgis` to version `1.1.3.2`, leaving the GeoFence jars you already have in place.
+- [3.8]:  
+  Version 3.8 introduces some major changes:
+  - JDK11 compatibility: most deps have been updated:
+    - Hibernate, hibernate spatial (many changes related to using JPA instead of hibernate)
+    - Spring
+    - GenericDAO has been removed, most of the search logic has been rewritten
+
+- [3.7]:  
+  Version 3.7 introduces some major changes:
+  - JDK11 compatibility: some deps are changes in order to allow building and running with Java11. 
+  - GWT GUI removed: most of the client libraries are not JDK11 compliant, so the whole webapp has been removed. Until a [new war is implemented](https://github.com/geoserver/geofence/issues/253), GF can only be used in embedded mode.    
+    Since API between 3.6 and 3.7 is not changed, it should be possibile to use the 3.6.0 or 3.6.1 standalone war with a GeoServer 2.24 or 2.25; this has not been tested anyway.
+  - GeoTools 30: massive package renaming to remove opengis packages.
+
+- [log4j]:  
+  Since 2.21.0 GeoServer moved from log4j to log4j2 ([GEOS-10426](https://osgeo-org.atlassian.net/browse/GEOS-10426)).   
+  GeoFence was still dependent to logj4, so DAOs and services were not outputting anything in embedded mode.
+  - Issue [#251](https://github.com/geoserver/geofence/issues/251) (Upgrade log4j) was only solved for branch 2.23 with version 3.6.1 and for 2.24 and 2.25 since version 3.7.1.
+
+- [3.6.0]:  
+  3.6.0 introduces some API DTO changes related to increased specification in the rules filterings ([#226](https://github.com/geoserver/geofence/issues/226)) in order to improve control on WPS processes ([#225](https://github.com/geoserver/geofence/issues/225)).    
+  GeoServer needed some improvements on the handling of the nested WPS calls ([GEOS-10681](https://osgeo-org.atlassian.net/browse/GEOS-10681)).   
+  GeoFence modules have been heavily refactored in order to be able to handle authorization for WPS calls ([GEOS-10680](https://osgeo-org.atlassian.net/browse/GEOS-10680), [GEOS-10682](https://osgeo-org.atlassian.net/browse/GEOS-10682))
+  The work on GeoServer was implemented on 2.23 and was not backported given the complexity of the refactoring.
+
+- [3.5.1]:  
+  3.5.1 introduces some changes related to group authorization. DTO are not changed but group listing in RuleFilter changes some semantics.   
+  - Improve filtering by role: [#222](https://github.com/geoserver/geofence/issues/222), [GEOS-10625](https://osgeo-org.atlassian.net/browse/GEOS-10625), [GS PRs](https://github.com/geoserver/geoserver/pulls?q=is%3Apr+++GEOS-10625)
 
 - [3.5.0]:  
   3.5.0 introduces some API DTO changes related to
@@ -43,27 +66,12 @@ Notes -- breaking changes that require version alignment between GS and GF:
 
   GeoFence ~~3.4.7~~ and ~~3.4.8~~ were deprecated in favor of 3.5.0, because they suffered of the JTS upgrade compatibility issue.
 
-- [3.5.1]:  
-  3.5.1 introduces some changes related to group authorization. DTO are not changed but group listing in RuleFilter changes some semantics.   
-  - Improve filtering by role: [#222](https://github.com/geoserver/geofence/issues/222), [GEOS-10625](https://osgeo-org.atlassian.net/browse/GEOS-10625), [GS PRs](https://github.com/geoserver/geoserver/pulls?q=is%3Apr+++GEOS-10625)
-
-- [3.6.0]:  
-  3.6.0 introduces some API DTO changes related to increased specification in the rules filterings ([#226](https://github.com/geoserver/geofence/issues/226)) in order to improve control on WPS processes ([#225](https://github.com/geoserver/geofence/issues/225)).    
-  GeoServer needed some improvements on the handling of the nested WPS calls ([GEOS-10681](https://osgeo-org.atlassian.net/browse/GEOS-10681)).   
-  GeoFence modules have been heavily refactored in order to be able to handle authorization for WPS calls ([GEOS-10680](https://osgeo-org.atlassian.net/browse/GEOS-10680), [GEOS-10682](https://osgeo-org.atlassian.net/browse/GEOS-10682))
-  The work on GeoServer was implemented on 2.23 and was not backported given the complexity of the refactoring.
-
-- [log4j]:  
-  Since 2.21.0 GeoServer moved from log4j to log4j2 ([GEOS-10426](https://osgeo-org.atlassian.net/browse/GEOS-10426)).   
-  GeoFence was still dependent to logj4, so DAOs and services were not outputting anything in embedded mode.
-  - Issue [#251](https://github.com/geoserver/geofence/issues/251) (Upgrade log4j) was only solved for branch 2.23 with version 3.6.1 and for 2.24 and 2.25 since version 3.7.1.
-
-- [3.7]:  
-  Version 3.7 introduces some major changes:
-  - JDK11 compatibility: some deps are changes in order to allow building and running with Java11. 
-  - GWT GUI removed: most of the client libraries are not JDK11 compliant, so the whole webapp has been removed. Until a [new war is implemented](https://github.com/geoserver/geofence/issues/253), GF can only be used in embedded mode.    
-    Since API between 3.6 and 3.7 is not changed, it should be possibile to use the 3.6.0 or 3.6.1 standalone war with a GeoServer 2.24 or 2.25; this has not been tested anyway.
-  - GeoTools 30: massive package renaming to remove opengis packages.
+- [JTS]:  
+  GeoServer, since 2.17.3, depended from a newer JTS version. This change causes errors in `hibernate-spatial` when 
+  [GeoFence is running in embedded mode using PostGIS](https://github.com/geoserver/geofence/issues/166).  
+  `hibernate-spatial` issue was solved by recompiling it against JTS 1.17.0. This recompiled version is [`hibernate-spatial-postgis-1.1.3.2.jar`](https://maven.geo-solutions.it/org/hibernatespatial/hibernate-spatial-postgis/1.1.3.2/hibernate-spatial-postgis-1.1.3.2.jar).  
+  In order to fix the dependencies in GeoServer, GeoFence version 3.4.6.1 was released.   
+  Please note that 3.4.6.1 differs from 3.4.6 only in the `hibernate-spatial` dependency, so if you need to fix the postgis issue in a GeoServer 2.17.3, 2.17.4, 2.18.x(x<3), you only need to update `hibernate-spatial-postgis` to version `1.1.3.2`, leaving the GeoFence jars you already have in place.
 
 
 ### A note about `main` and `master` branches
