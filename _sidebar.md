@@ -1,7 +1,7 @@
 * [Home](https://github.com/geoserver/geofence/wiki)
 * [[Main concepts]]
 * [[Rule matching]]
-* [[General architecture]]
+* [[GeoFence setup architectures]]
 * [[GeoFence installation]]
 * [[GeoFence configuration]]
 * [[First steps]]
