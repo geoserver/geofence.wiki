@@ -19,6 +19,8 @@ As a *standalone* webapp, a single **GeoFence** instance may handle the authoriz
 
 The *embedded* architecture will only provide authorization services to the local GeoServer, and will use the users and roles information provided by the local GeoServer.
 
+See [[GeoFence setup architectures]] for more info.
+
 License
 ==================================================
 **GeoFence** core modules and GUI are free and Open Source software, released under the [GPL v2](http://www.gnu.org/licenses/gpl.html) license.
