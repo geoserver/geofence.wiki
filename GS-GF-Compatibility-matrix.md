@@ -1,8 +1,8 @@
 Here a compatibility matrix for GS and GF versions.  
 Strikethrough versions will behave badly.
 
-GeoServer | Declared GF | Notes
-----------|----------|----------
+GeoServer | GeoFence| Notes
+----------|---------|----------
  2.27.x   | 3.8.x<sup>[3.8]</sup>  | Major libs refactoring, hibernate upgrade
  2.26.x   | 3.7.2  | 
  2.26.0   | 3.7.x  | *(stuff in 3.7.2 already in)*
