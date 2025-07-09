@@ -3,16 +3,18 @@ Strikethrough versions will behave badly.
 
 GeoServer | GeoFence| Notes
 ----------|---------|----------
- 2.27.x   | 3.8.x<sup>[3.8]</sup>  | Major libs refactoring, hibernate upgrade
- 2.26.x   | 3.7.2  | 
+ 2.28.x   | 3.8.1  | 
+ 2.27.2-x | 3.8.1  | Fix jdbc dependencies/exclusions
+ 2.27.0-1 | 3.8.0<sup>[3.8]</sup>  | Major libs refactoring, hibernate upgrade
+ 2.26.1-x | 3.7.2  | 
  2.26.0   | 3.7.x  | *(stuff in 3.7.2 already in)*
- 2.25.x   | 3.7.2  | Added GUI-less .war <sup>[3.7]</sup>
+ 2.25.5-x | 3.7.2  | Added GUI-less .war <sup>[3.7]</sup>
  2.25.0-4 | 3.7.x  | *(stuff in 3.7.2 already in)*
- 2.24.1-5 | 3.7.1  | Log working <sup>[log4j]</sup>. Missing standalone .war <sup>[3.7]</sup>
+ 2.24.1-x | 3.7.1  | Log working <sup>[log4j]</sup>. Missing standalone .war <sup>[3.7]</sup>
  2.24.0   | 3.7-RC | JDK11, GeoTools 30, Missing standalone .war <sup>[3.7]</sup>. Log not working  <sup>[log4j]</sup>
- 2.23.x   | 3.6.1  | Log working  <sup>[log4j]</sup>
+ 2.23.4-x | 3.6.1  | Log working  <sup>[log4j]</sup>
  2.23.0-3 | 3.6.0  | DTO changes (subfield) <sup>[3.6.0]</sup>. Log not working  <sup>[log4j]</sup>
- 2.22.0-x | 3.5.1  | Improve filtering by role <sup>[3.5.1]</sup>.  Log not working  <sup>[log4j]</sup>
+ 2.22.0-x | 3.5.1  | Improve filtering by role <sup>[3.5.1]</sup>. Log not working <sup>[log4j]</sup>
  2.21.2-x | 3.5.1  | Improve filtering by role <sup>[3.5.1]</sup>. Log not working <sup>[log4j]</sup>
  2.21.0-1 | 3.5.0  | Log not working  <sup>[log4j]</sup>
  2.20.6-x | 3.5.1  | Improve filtering by role <sup>[3.5.1]</sup>
