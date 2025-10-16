@@ -3,8 +3,10 @@ Strikethrough versions will behave badly.
 
 GeoServer | GeoFence| Notes
 ----------|---------|----------
- 2.28.x   | 3.8.1  | 
- 2.27.2-x | 3.8.1  | Fix jdbc dependencies/exclusions
+ 2.28.1-x | 3.8.2  | 
+ 2.28.0   | 3.8.1  | 
+ 2.27.3-x | 3.8.2  | Some REST improvements
+ 2.27.2   | 3.8.1  | Fix jdbc dependencies/exclusions
  2.27.0-1 | 3.8.0<sup>[3.8]</sup>  | Major libs refactoring, hibernate upgrade
  2.26.1-x | 3.7.2  | 
  2.26.0   | 3.7.x  | *(stuff in 3.7.2 already in)*
