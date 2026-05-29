@@ -1,3 +1,6 @@
+# WORK IN PROGRESS
+
+
 ## Standalone configuration
 
 When GeoFence is configured as an external application ("standalone" configuration), you only need the `geofence` plugin (WRT the `geofence-server` plugin)I
