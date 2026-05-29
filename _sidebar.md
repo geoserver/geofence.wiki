@@ -10,6 +10,7 @@
 * [[GS GF Compatibility matrix]]
 * Devs - developing GeoFence:
   * [[Modules architecture (3.8)]]
+  * [[Modules architecture (3.9)]]
 * Devs - test and releases:
   * [[Required tests before release]]
   * [[Devs: running integration tests]]
