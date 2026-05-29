@@ -8,7 +8,9 @@
 * [[GeoFence REST API]]
 * [[Documentation Index]]
 * [[GS GF Compatibility matrix]]
-* Devs:
+* Devs - developing GeoFence:
+  * [[Modules architecture (3.8)]]
+* Devs - test and releases:
   * [[Required tests before release]]
   * [[Devs: running integration tests]]
   * [[Creating a new release]]
