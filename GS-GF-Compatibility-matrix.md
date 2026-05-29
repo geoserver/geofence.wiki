@@ -3,7 +3,9 @@ Strikethrough versions will behave badly.
 
 GeoServer | GeoFence| Notes
 ----------|---------|----------
- 2.28.1-x | 3.8.2  | 
+ 2.28.x | 3.8.3 | Fix [GEOS-12096](https://osgeo-org.atlassian.net/browse/GEOS-12096) |
+ 2.28.4 | 3.8-SNAPSHOT | Includes fix [GEOS-12096](https://osgeo-org.atlassian.net/browse/GEOS-12096) |
+ 2.28.1-3 | 3.8.2  | 
  2.28.0   | 3.8.1  | 
  2.27.3-x | 3.8.2  | Some REST improvements
  2.27.2   | 3.8.1  | Fix jdbc dependencies/exclusions
