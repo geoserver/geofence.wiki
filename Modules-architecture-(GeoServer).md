@@ -1,1 +1,3 @@
-<img width="651"  alt="2026 GeoFence_ GS modules" src="https://github.com/user-attachments/assets/52521bb0-de67-4b40-8eb6-78f56e46bb2e" />
+
+<img width="989" alt="GeoFence - GS modules" src="https://github.com/user-attachments/assets/cd6e3440-6b5d-4009-ac32-041026417ba9" />
+
