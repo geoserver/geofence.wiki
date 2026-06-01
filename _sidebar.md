@@ -11,6 +11,7 @@
 * Devs - developing GeoFence:
   * [[Modules architecture (GeoFence 3.8)]]
   * [[Modules architecture (GeoFence 3.9)]]
+  * [[Modules architecture (GeoServer)]]
   * [[Beans configuration within GeoServer]]
 * Devs - test and releases:
   * [[Required tests before release]]
