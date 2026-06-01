@@ -42,21 +42,21 @@ Such filter will be matched against the rule fields.
 Please note that any one of these fields may be not defined in a rule. In that case, the rule will match any value in the request. E.g.: a GeoServer filter with user "*Tizio*" will match any rule with "*Tizio*" set as user, and any rule with no user set (usually shown as a "*" in the GUI, meaning that any user will match that rule)
 
 user
-   The requesting user. In the GUI, you will choose a given user from a dropdown menu.
+   The requesting user.
 group
-   The group the requesting user belongs to. In the GUI, you will choose a given group from a dropdown menu.
+   The group the requesting user belongs to. .
 instance
-    The GeoServer instance the authorization request come from. In the GUI, you will choose a given instance from a dropdown menu.
+    The GeoServer instance the authorization request comes from.
 address
-    The IP address a request is coming from. In the rule the administrator can specify an IPv4 address range in a CIDR notation (e.g. "10.10.0.0/16"). A rule will match only if the range in the rule includes the address in the filter.
+    The IP address a request is coming from. It's an IPv4 address range in a CIDR notation (e.g. "10.10.0.0/16"). A rule will match only if the range in the rule includes the address in the filter.
 service
-    The OGC service for which the authorization request is queried. From a dropdown menu you can select one from the most common ones, otherwise you can type in any other string for customized services.
+    The OGC service for which the authorization request is queried.
 request
-    The OGC request for which the authorization request is queried. From a dropdown menu you can select one from the most common ones, otherwise you can type in any other string for customized services.
+    The OGC request for which the authorization request is queried.
 workspace
-    The workspace of the requested resource. The related GeoServer instance will be queried via its REST interface to find out the list of available workspaces; The resulting workspace list will be shown in a dropdown menu.
+    The workspace of the requested resource.
 layer
-    The requested layer. The related GeoServer instance will be queried via its REST interface to find out the list of available layers; The resulting layer list will be shown in a dropdown menu.
+    The requested layer.
 
 Action
 ______
